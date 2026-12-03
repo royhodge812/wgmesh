@@ -71,7 +71,7 @@ func RenderConfig(iface Interface, selfPubkey string, peers []Peer) (string, err
 	for _, p := range others {
 		b.WriteString("\n[Peer]\n")
 		fmt.Fprintf(&b, "# %s\n", p.Name)
-		fmt.Fprintf(&b, "PublicKey = %s\n", p.PublicKey)
+		fmt.Fprintf(&b, "PublicKey = %s\n", p.Pubkey)
 		fmt.Fprintf(&b, "AllowedIPs = %s/32\n", p.MeshIP)
 		if p.Endpoint != "" {
 			fmt.Fprintf(&b, "Endpoint = %s\n", p.Endpoint)
